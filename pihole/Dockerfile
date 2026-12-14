@@ -1,4 +1,4 @@
-ARG BUILD_FROM=pihole/pihole:2026.10.1
+ARG BUILD_FROM=pihole/pihole:2026.11.0
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 

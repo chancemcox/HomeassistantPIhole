@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.12.0
+
+- Update Pi-hole base image `2026.10.1` → `2026.11.0` (Pi-hole Core v6.6 / FTL v6.9)
+- Docs: install path is now **Settings → Apps → Install app** (Home Assistant renamed add-ons to Apps in 2026.2); note this is not a Marketplace/HACS item
+- Add a GitHub Actions workflow that publishes prebuilt multi-arch (aarch64/amd64) images to GHCR, so hosts like a Raspberry Pi 5 don't have to build locally once the package is public and `image:` is enabled in `config.yaml`
+
 ## 1.11.0
 
 - Scan private LAN subnets every 10 minutes, key each host by MAC, assign a static `lan-….local` name from that identity, and publish it in Pi-hole local DNS

@@ -17,7 +17,7 @@ Install [Pi-hole](https://pi-hole.net/) as a Home Assistant app and use it as yo
 
 In Home Assistant:
 
-1. **Settings → Add-ons → Add-on store**
+1. **Settings → Apps → Install app** (on Home Assistant older than 2026.2 this is **Settings → Add-ons → Add-on store** — add-ons were renamed to Apps)
 2. Menu (⋮) → **Repositories**
 3. Add:
 
@@ -26,6 +26,8 @@ https://github.com/chancemcox/HomeassistantPIhole
 ```
 
 4. Install **Pi-hole**, set a password, start it, and enable **Show in sidebar**.
+
+Note: this installs as a Home Assistant **App** from this repository — it is not a Marketplace/HACS item, so it won't appear there.
 
 [![Open your Home Assistant instance and show the add add-on repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fchancemcox%2FHomeassistantPIhole)
 
@@ -42,9 +44,9 @@ Full walkthrough with multiple examples: [`pihole/DOCS.md`](./pihole/DOCS.md).
 
 Pull requests and pushes to `main` run `.github/workflows/ci.yaml`, which:
 
-1. Lints the add-on config (`frenck/action-addon-linter`)
+1. Lints the app config (`frenck/action-addon-linter`)
 2. Smoke-tests the management UI bridge **and asserts the page HTML shows**
-3. Builds the Pi-hole add-on Docker image and checks packaged UI files
+3. Builds the Pi-hole app Docker image and checks packaged UI files
 4. Installs **Home Assistant Core** (`ghcr.io/home-assistant/home-assistant:stable`), validates `tests/ha-config`, and waits for the API on port `8123`
 
 Local helpers:
@@ -58,13 +60,13 @@ docker compose -f docker-compose.ci.yml up -d homeassistant
 bash tests/smoke_ui.sh
 ```
 
-Note: GitHub Actions runs **Home Assistant Core**, not full Home Assistant OS/Supervisor. Add-on installation in Supervisor still needs a real HA OS host (or a supervised VM). CI still catches config/build/UI regressions before that.
+Note: GitHub Actions runs **Home Assistant Core**, not full Home Assistant OS/Supervisor. App installation in Supervisor still needs a real HA OS host (or a supervised VM). CI still catches config/build/UI regressions before that.
 
 ## Repository layout
 
 ```text
 .
-├── repository.yaml          # Home Assistant add-on repository manifest
+├── repository.yaml          # Home Assistant app repository manifest
 ├── .github/workflows/ci.yaml
 ├── docker-compose.ci.yml    # Local HA Core test stack
 ├── tests/                   # CI helpers + HA config

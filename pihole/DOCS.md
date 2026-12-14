@@ -10,7 +10,7 @@ This app installs [Pi-hole](https://pi-hole.net/) v6 inside Home Assistant and c
 
 ## Installation
 
-1. In Home Assistant go to **Settings → Add-ons → Add-on store**.
+1. In Home Assistant go to **Settings → Apps → Install app**. (Home Assistant renamed add-ons to Apps in 2026.2; on older versions this is **Settings → Add-ons → Add-on store**.) This app installs from this repository — it is not a Marketplace/HACS item.
 2. Open the menu (⋮) → **Repositories**.
 3. Add:
 
@@ -179,7 +179,7 @@ In the Home Assistant Pi-hole panel you should see:
 - non-zero **Blocked**
 - your client under activity / recent blocks
 
-### 12) Upstream DNS examples (add-on options)
+### 12) Upstream DNS examples (app options)
 
 These are the resolvers Pi-hole uses **after** it allows a query:
 
@@ -218,7 +218,7 @@ Hulu ads are harder than normal web ads because many creatives are served from c
 
 ### Auto-apply on startup
 
-In the add-on options, enable:
+In the app options, enable:
 
 ```yaml
 block_hulu_ads: true
@@ -279,7 +279,7 @@ Your add-on log will show `failed to create listening socket for port 53: Addres
 - `systemd-resolved` / another host DNS stub
 - A second Pi-hole container
 
-The management UI and **Enable blocking** error name the process or Supervisor add-on holding port 53 when it can be identified. A localhost-only bind on `127.0.0.1:53` / `[::1]:53` lets **1.10.7+** auto-bind Pi-hole to the LAN interface. If the error lists your **LAN IP** on port 53 (for example `192.168.x.x:53`), another DNS service already owns that address — check **Settings → Add-ons** for dnsmasq, unbound, Technitium, or any other DNS-related add-on, stop it, then restart Pi-hole. Two DNS servers cannot share the same host IP on port 53.
+The management UI and **Enable blocking** error name the process or Supervisor add-on holding port 53 when it can be identified. A localhost-only bind on `127.0.0.1:53` / `[::1]:53` lets **1.10.7+** auto-bind Pi-hole to the LAN interface. If the error lists your **LAN IP** on port 53 (for example `192.168.x.x:53`), another DNS service already owns that address — check **Settings → Apps** for dnsmasq, unbound, Technitium, or any other DNS-related app, stop it, then restart Pi-hole. Two DNS servers cannot share the same host IP on port 53.
 
 ## Options
 
@@ -291,7 +291,7 @@ The management UI and **Enable blocking** error name the process or Supervisor a
 | `interface_theme` | Theme for the native Pi-hole UI. |
 | `query_logging` | Enable DNS query history. |
 | `timezone` | IANA timezone string. |
-| `log_level` | Add-on + UI log verbosity: `trace`, `debug`, `info`, `warning`, `error`. |
+| `log_level` | App + UI log verbosity: `trace`, `debug`, `info`, `warning`, `error`. |
 | `block_hulu_ads` | When true, apply the curated Hulu/Disney advertising deny-list on startup. |
 
 Values supplied through these options are applied as Pi-hole `FTLCONF_*` environment settings and are the source of truth after each restart.
@@ -300,7 +300,7 @@ Values supplied through these options are applied as Pi-hole `FTLCONF_*` environ
 
 1. Set **Log level** to `debug` or `trace`.
 2. Restart the app.
-3. Open **Log** on the add-on page.
+3. Open **Log** on the app page.
 4. Look for `[pihole-ha]` and `[pihole-ha-ui]` lines covering options loading, UI start, Pi-hole API wait/auth, and request failures.
 
 ## Home Assistant integration
@@ -309,9 +309,9 @@ After DNS is working, you can also add the built-in **Pi-hole** integration poin
 
 ## Continuous integration
 
-GitHub Actions installs Home Assistant Core and builds this add-on on every PR:
+GitHub Actions installs Home Assistant Core and builds this app on every PR:
 
-- Lint add-on metadata
+- Lint app metadata
 - Build the Docker image
 - Smoke-test the Ingress management UI
 - Boot `ghcr.io/home-assistant/home-assistant:stable` with `tests/ha-config`
