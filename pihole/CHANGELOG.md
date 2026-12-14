@@ -4,7 +4,7 @@
 
 - Update Pi-hole base image `2026.10.1` → `2026.11.0` (Pi-hole Core v6.6 / FTL v6.9)
 - Docs: install path is now **Settings → Apps → Install app** (Home Assistant renamed add-ons to Apps in 2026.2); note this is not a Marketplace/HACS item
-- Add a GitHub Actions workflow that publishes prebuilt multi-arch (aarch64/amd64) images to GHCR, so hosts like a Raspberry Pi 5 don't have to build locally once the package is public and `image:` is enabled in `config.yaml`
+- Prebuilt multi-arch (aarch64/amd64) GHCR images are planned so hosts like a Raspberry Pi 5 don't have to build locally; until the publish workflow lands and `image:` is enabled in `config.yaml`, Supervisor builds the image on the host as before
 
 ## 1.11.0
 
